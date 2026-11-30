@@ -1,5 +1,5 @@
-# frozen_string_literal: true
 # typed: true
+# frozen_string_literal: true
 
 module CodeTeams
   module Plugins
@@ -12,7 +12,7 @@ module CodeTeams
       sig { returns(IdentityStruct) }
       def identity
         IdentityStruct.new(
-          @team.raw_hash['name']
+          @team.raw_hash["name"]
         )
       end
 
@@ -28,7 +28,7 @@ module CodeTeams
             errors << "More than 1 definition for #{for_team.identity.name} found"
           end
 
-          errors << missing_key_error_message(team, 'name') if for_team.identity.name.nil?
+          errors << missing_key_error_message(team, "name") if for_team.identity.name.nil?
         end
 
         errors

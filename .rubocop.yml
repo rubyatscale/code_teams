@@ -1,3 +1,14 @@
+inherit_from: .rubocop_todo.yml
+
+inherit_mode:
+  merge:
+    - Exclude
+    - Include
+
+inherit_gem:
+  rubocop-gusto:
+    - config/default.yml
+
 # The behavior of RuboCop can be controlled via the .rubocop.yml
 # configuration file. It makes it possible to enable/disable
 # certain cops (checks) and to alter their behavior if they accept
@@ -8,13 +19,12 @@
 # where the inspected file is and continue its way up to the root directory.
 #
 # See https://docs.rubocop.org/rubocop/configuration
-
 plugins:
-  - rubocop-rake
-  - rubocop-rspec
+  - rubocop-gusto
 
 AllCops:
   NewCops: enable
+  SuggestExtensions: false
   Exclude:
     - vendor/bundle/**/**
     - bin/**
@@ -24,49 +34,41 @@ Gemspec/DevelopmentDependencies:
   Enabled: true
   EnforcedStyle: Gemfile
 
-Metrics/ParameterLists:
+Gemspec/RequireMFA:
   Enabled: false
 
-# This cop is annoying with typed configuration
-Style/TrivialAccessors:
+# This leads to code that is not very readable at times (very long lines)
+Layout/ArgumentAlignment:
+  Enabled: false
+
+# This leads to code that is not very readable at times (very long lines)
+Layout/FirstArgumentIndentation:
+  Enabled: false
+
+# Leaving length metrics to human judgment for now
+Layout/LineLength:
+  Enabled: false
+
+# This leads to code that is not very readable at times (very long lines)
+Layout/MultilineMethodCallIndentation:
+  Enabled: false
+
+Lint/DuplicateBranch:
   Enabled: false
 
 # This rubocop is annoying when we use interfaces a lot
 Lint/UnusedMethodArgument:
   Enabled: false
 
-Gemspec/RequireMFA:
-  Enabled: false
-
-Lint/DuplicateBranch:
-  Enabled: false
-
-# If is sometimes easier to think about than unless sometimes
-Style/NegatedIf:
-  Enabled: false
-
-# It's nice to be able to read the condition first before reading the code within the condition
-Style/GuardClause:
-  Enabled: false
-
-#
 # Leaving length metrics to human judgment for now
-#
-Metrics/ModuleLength:
-  Enabled: false
-
-Layout/LineLength:
-  Enabled: false
-
-Metrics/BlockLength:
-  Enabled: false
-
-Metrics/MethodLength:
-  Enabled: false
-
 Metrics/AbcSize:
   Enabled: false
 
+# Leaving length metrics to human judgment for now
+Metrics/BlockLength:
+  Enabled: false
+
+# Leaving length metrics to human judgment for now
 Metrics/ClassLength:
   Enabled: false
 
@@ -74,12 +76,42 @@ Metrics/ClassLength:
 Metrics/CyclomaticComplexity:
   Enabled: false
 
+# Leaving length metrics to human judgment for now
+Metrics/MethodLength:
+  Enabled: false
+
+# Leaving length metrics to human judgment for now
+Metrics/ModuleLength:
+  Enabled: false
+
+Metrics/ParameterLists:
+  Enabled: false
+
 # This doesn't feel useful
 Metrics/PerceivedComplexity:
   Enabled: false
 
-# It's nice to be able to read the condition first before reading the code within the condition
-Style/IfUnlessModifier:
+# Sometimes we like methods like `get_packages`
+Naming/AccessorMethodName:
+  Enabled: false
+
+RSpec/ContextWording:
+  Enabled: false
+
+RSpec/ExampleLength:
+  Enabled: false
+
+RSpec/MultipleExpectations:
+  Enabled: false
+
+RSpec/NotToNot:
+  Enabled: true
+
+Style/AccessorGrouping:
+  Enabled: false
+
+# Blocks across lines are okay sometimes
+Style/BlockDelimiters:
   Enabled: false
 
 # This leads to code that is not very readable at times (very long lines)
@@ -94,44 +126,29 @@ Style/Documentation:
 Style/EmptyElse:
   Enabled: false
 
-# Sometimes we want to more explicitly list out a condition
-Style/RedundantCondition:
-  Enabled: false
-
-# This leads to code that is not very readable at times (very long lines)
-Layout/MultilineMethodCallIndentation:
-  Enabled: false
-
-# Blocks across lines are okay sometimes
-Style/BlockDelimiters:
-  Enabled: false
-
-Style/StringLiterals:
-  Enabled: false
-
-# Sometimes we like methods like `get_packages`
-Naming/AccessorMethodName:
-  Enabled: false
-
-# This leads to code that is not very readable at times (very long lines)
-Layout/FirstArgumentIndentation:
-  Enabled: false
-
-# This leads to code that is not very readable at times (very long lines)
-Layout/ArgumentAlignment:
-  Enabled: false
-
-Style/AccessorGrouping:
+# It's nice to be able to read the condition first before reading the code within the condition
+Style/GuardClause:
   Enabled: false
 
 Style/HashSyntax:
   Enabled: false
 
-RSpec/MultipleExpectations:
+# It's nice to be able to read the condition first before reading the code within the condition
+Style/IfUnlessModifier:
   Enabled: false
 
-RSpec/ExampleLength:
+# If is sometimes easier to think about than unless sometimes
+Style/NegatedIf:
   Enabled: false
 
-RSpec/ContextWording:
+# Sometimes we want to more explicitly list out a condition
+Style/RedundantCondition:
+  Enabled: false
+
+Style/StringLiterals:
+  Enabled: true
+  EnforcedStyle: double_quotes
+
+# This cop is annoying with typed configuration
+Style/TrivialAccessors:
   Enabled: false

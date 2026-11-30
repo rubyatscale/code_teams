@@ -1,14 +1,15 @@
+# typed: false
 # frozen_string_literal: true
 
-require 'bundler/setup'
-require 'pry'
-require 'code_teams'
+require "bundler/setup"
+require "pry"
+require "code_teams"
 
-Dir[File.expand_path('support/**/*.rb', __dir__)].each { |f| require f }
+Dir[File.expand_path("support/**/*.rb", __dir__)].each { |f| require f }
 
 RSpec.configure do |config|
   # Enable flags like --only-failures and --next-failure
-  config.example_status_persistence_file_path = '.rspec_status'
+  config.example_status_persistence_file_path = ".rspec_status"
 
   # Disable RSpec exposing methods globally on `Module` and `main`
   config.disable_monkey_patching!
@@ -18,7 +19,7 @@ RSpec.configure do |config|
   end
 
   config.around do |example|
-    prefix = [File.basename($0), Process.pid].join('-') # rubocop:disable Style/SpecialGlobalVars
+    prefix = [File.basename($0), Process.pid].join("-") # rubocop:disable Style/SpecialGlobalVars
     tmpdir = Dir.mktmpdir(prefix)
     Dir.chdir(tmpdir) do
       example.run
