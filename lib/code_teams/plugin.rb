@@ -1,5 +1,5 @@
-# frozen_string_literal: true
 # typed: strict
+# frozen_string_literal: true
 
 module CodeTeams
   # Plugins allow a client to add validation on custom keys in the team YML.
@@ -66,7 +66,7 @@ module CodeTeams
     sig { params(team: Team).returns(T.attached_class) }
     def self.register_team(team)
       # We pull from the hash since `team.name` uses the registry
-      team_name = team.raw_hash['name']
+      team_name = team.raw_hash["name"]
 
       registry[team_name] ||= {}
       registry_for_team = registry[team_name] || {}

@@ -1,13 +1,12 @@
+# typed: strict
 # frozen_string_literal: true
 
-# typed: strict
-
-require 'yaml'
-require 'pathname'
-require 'sorbet-runtime'
-require 'code_teams/plugin'
-require 'code_teams/plugins/identity'
-require 'code_teams/utils'
+require "yaml"
+require "pathname"
+require "sorbet-runtime"
+require "code_teams/plugin"
+require "code_teams/plugins/identity"
+require "code_teams/utils"
 
 module CodeTeams
   extend T::Sig
@@ -15,12 +14,12 @@ module CodeTeams
   class IncorrectPublicApiUsageError < StandardError; end
   class TeamNotFoundError < StandardError; end
 
-  UNKNOWN_TEAM_STRING = 'Unknown Team'
+  UNKNOWN_TEAM_STRING = "Unknown Team"
   @plugins_registered = T.let(false, T::Boolean)
 
   sig { returns(T::Array[Team]) }
   def self.all
-    @all ||= T.let(for_directory('config/teams'), T.nilable(T::Array[Team]))
+    @all ||= T.let(for_directory("config/teams"), T.nilable(T::Array[Team]))
   end
 
   sig { params(name: String).returns(T.nilable(Team)) }
@@ -41,7 +40,7 @@ module CodeTeams
       @plugins_registered = true
     end
 
-    Pathname.new(dir).glob('**/*.yml').map do |path|
+    Pathname.new(dir).glob("**/*.yml").map do |path|
       Team.from_yml(path.to_s)
     rescue Psych::SyntaxError
       raise IncorrectPublicApiUsageError, "The YML in #{path} has a syntax error!"
@@ -57,7 +56,7 @@ module CodeTeams
 
   sig { params(string: String).returns(String) }
   def self.tag_value_for(string)
-    string.tr('&', ' ').gsub(/\s+/, '_').downcase
+    string.tr("&", " ").gsub(/\s+/, "_").downcase
   end
 
   # Generally, you should not ever need to do this, because once your ruby process loads, cached content should not change.
@@ -139,7 +138,7 @@ module CodeTeams
       end
     end
 
-    alias eql? ==
+    alias_method :eql?, :==
 
     sig { returns(Integer) }
     def hash

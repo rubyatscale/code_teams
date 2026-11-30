@@ -1,3 +1,14 @@
+inherit_from: .rubocop_todo.yml
+
+inherit_mode:
+  merge:
+    - Exclude
+    - Include
+
+inherit_gem:
+  rubocop-gusto:
+    - config/default.yml
+
 # The behavior of RuboCop can be controlled via the .rubocop.yml
 # configuration file. It makes it possible to enable/disable
 # certain cops (checks) and to alter their behavior if they accept
@@ -10,11 +21,11 @@
 # See https://docs.rubocop.org/rubocop/configuration
 
 plugins:
-  - rubocop-rake
-  - rubocop-rspec
+  - rubocop-gusto
 
 AllCops:
   NewCops: enable
+  SuggestExtensions: false
   Exclude:
     - vendor/bundle/**/**
     - bin/**
@@ -106,9 +117,6 @@ Layout/MultilineMethodCallIndentation:
 Style/BlockDelimiters:
   Enabled: false
 
-Style/StringLiterals:
-  Enabled: false
-
 # Sometimes we like methods like `get_packages`
 Naming/AccessorMethodName:
   Enabled: false
@@ -135,3 +143,7 @@ RSpec/ExampleLength:
 
 RSpec/ContextWording:
   Enabled: false
+
+Style/StringLiterals:
+  Enabled: true
+  EnforcedStyle: double_quotes

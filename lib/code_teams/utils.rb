@@ -1,6 +1,5 @@
-# frozen_string_literal: true
-#
 # typed: strict
+# frozen_string_literal: true
 
 module CodeTeams
   module Utils
@@ -10,16 +9,16 @@ module CodeTeams
 
     sig { params(string: String).returns(String) }
     def underscore(string)
-      string.gsub('::', '/')
-        .gsub(/(?<=[A-Z])(?=[A-Z][a-z])/, '_')
+      string.gsub("::", "/")
+        .gsub(/(?<=[A-Z])(?=[A-Z][a-z])/, "_")
         .gsub(/([a-z\d])([A-Z])/, '\1_\2')
-        .tr('-', '_')
+        .tr("-", "_")
         .downcase
     end
 
     sig { params(string: String).returns(String) }
     def demodulize(string)
-      T.must(string.split('::').last)
+      T.must(string.split("::").last)
     end
 
     # Recursively converts symbol keys to strings. Top-level input should be a Hash.

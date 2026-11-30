@@ -1,10 +1,9 @@
-# frozen_string_literal: true
-#
 # typed: strict
+# frozen_string_literal: true
 
-require 'securerandom'
-require 'code_teams'
-require 'code_teams/testing/rspec_helpers'
+require "securerandom"
+require "code_teams"
+require "code_teams/testing/rspec_helpers"
 
 module CodeTeams
   # Utilities for tests that need a controlled set of teams without writing YML
@@ -46,7 +45,7 @@ module CodeTeams
       attributes[:name] ||= "Fake Team #{SecureRandom.hex(4)}"
 
       code_team = CodeTeams::Team.new(
-        config_yml: 'tmp/fake_config.yml',
+        config_yml: "tmp/fake_config.yml",
         raw_hash: Utils.deep_stringify_keys(attributes)
       )
 

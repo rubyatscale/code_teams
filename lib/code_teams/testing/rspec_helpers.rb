@@ -1,9 +1,8 @@
-# frozen_string_literal: true
-#
 # typed: false
+# frozen_string_literal: true
 
-require 'securerandom'
-require 'code_teams/testing'
+require "securerandom"
+require "code_teams/testing"
 
 module CodeTeams
   module Testing
